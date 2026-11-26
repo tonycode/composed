@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.google.accompanist.systemuicontroller)
 
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.valentinilk.compose.shimmer)
 
     // Debug
