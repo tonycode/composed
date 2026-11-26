@@ -11,10 +11,9 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 
 private val DarkColorScheme =
     darkColorScheme(
@@ -70,12 +69,9 @@ fun ComposedAppTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            // TODO: Migrate to edge-to-edge
-            @Suppress("DEPRECATION")
-            (view.context as Activity).window.statusBarColor =
-                (if (darkTheme) colorScheme.background else Palette.Walrus).toArgb()
-            @Suppress("DEPRECATION")
-            ViewCompat.getWindowInsetsController(view)?.isAppearanceLightStatusBars = darkTheme
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            // the status bar is transparent (see `enableEdgeToEdge()` in the activity), icons must contrast with the background
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
         }
     }
 

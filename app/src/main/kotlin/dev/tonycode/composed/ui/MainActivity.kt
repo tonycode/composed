@@ -3,10 +3,17 @@ package dev.tonycode.composed.ui
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +32,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         setContent {
             ComposedApp()
@@ -41,9 +49,21 @@ private fun ComposedApp() {
         ) {
             val context = LocalContext.current
 
+            // list scrolls under the system bars, its first and last items stay clear of them
+            val systemBars = WindowInsets.systemBars.asPaddingValues()
+
             LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 24.dp, vertical = 32.dp),
+                modifier =
+                    Modifier
+                        .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
+                        .fillMaxWidth(),
+                contentPadding =
+                    PaddingValues(
+                        start = 24.dp,
+                        top = systemBars.calculateTopPadding() + 32.dp,
+                        end = 24.dp,
+                        bottom = systemBars.calculateBottomPadding() + 32.dp,
+                    ),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 items(demoApps) { demoApp ->
