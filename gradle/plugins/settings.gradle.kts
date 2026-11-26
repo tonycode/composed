@@ -1,7 +1,7 @@
 rootProject.name = "plugins"
 
 plugins {
-    id("dev.panuszewski.typesafe-conventions") version "0.9.1" // https://github.com/radoslaw-panuszewski/typesafe-conventions-gradle-plugin
+    id("dev.panuszewski.typesafe-conventions") version "0.12.2" // https://github.com/radoslaw-panuszewski/typesafe-conventions-gradle-plugin
 }
 
 @Suppress("UnstableApiUsage")
@@ -13,14 +13,14 @@ dependencyResolutionManagement {
         google() // https://maven.google.com/web/index.html - Android-specific artifacts
     }
 
-    versionCatalogs {
-        create("libs") {
-            from(files("../libs.versions.toml"))
-        }
-    }
+    // `libs` version catalog is inherited from the root build by typesafe-conventions
 }
 
+// https://docs.gradle.org/current/userguide/declaring_dependencies.html#sec:type-safe-project-accessors
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 include(":checks")
+include(":git-info")
 include(":convention-module-data")
 include(":convention-module-domain")
 include(":convention-module-presentation")

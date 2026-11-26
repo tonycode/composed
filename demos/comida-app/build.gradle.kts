@@ -1,11 +1,8 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
-    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.compose)
     id("convention.ktlint")
 }
 
@@ -22,28 +19,19 @@ android {
         consumerProguardFile("consumer-rules.pro")
     }
 
-    compileSdk =
-        libs.versions.compileSdk
-            .get()
-            .toInt()
-    buildToolsVersion = libs.versions.buildTools.get()
-
-    sourceSets {
-        all {
-            kotlin.srcDir("src/$name/kotlin")
-        }
+    compileSdk {
+        version =
+            release(libs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
     }
+    buildToolsVersion = libs.versions.buildTools.get()
 
     val javaVersionString = libs.versions.java.get()
     val javaVersion = JavaVersion.toVersion(javaVersionString.toInt())
     compileOptions {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
-    }
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.fromTarget(javaVersionString))
-        }
     }
 
     buildFeatures {

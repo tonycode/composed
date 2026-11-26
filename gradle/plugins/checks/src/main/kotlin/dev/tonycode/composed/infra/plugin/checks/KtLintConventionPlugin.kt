@@ -11,7 +11,7 @@ class KtLintConventionPlugin : Plugin<Project> {
             pluginManager.apply("org.jlleitschuh.gradle.ktlint")
 
             target.extensions.configure<KtlintExtension> {
-                version.set("1.7.1")
+                version.set("1.8.0")
                 android.set(true)
                 enableExperimentalRules.set(true)
                 filter {

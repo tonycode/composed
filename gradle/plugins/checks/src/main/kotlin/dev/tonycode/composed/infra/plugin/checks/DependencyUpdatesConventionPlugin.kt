@@ -6,7 +6,7 @@ import org.gradle.api.Project
 
 class DependencyUpdatesConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
-        target.pluginManager.apply("com.github.ben-manes.versions")
+        target.pluginManager.apply("io.github.ben-manes.versions")
         target.tasks.withType(DependencyUpdatesTask::class.java).configureEach {
             rejectVersionIf {
                 candidate.version.isNonStable() && currentVersion.isStable()
