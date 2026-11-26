@@ -186,11 +186,13 @@ private fun RestaurantCardPreview(
     @PreviewParameter(RestaurantCardPreviewStateProvider::class) previewState: LoadingPreviewState<Restaurant>,
 ) = ElementPreview {
     when (previewState) {
-        is LoadingPreviewState.Data ->
+        is LoadingPreviewState.Data -> {
             RestaurantCard(restaurant = previewState.data)
+        }
 
-        is LoadingPreviewState.Loading ->
+        is LoadingPreviewState.Loading -> {
             RestaurantCard(isShimming = true)
+        }
     }
 }
 

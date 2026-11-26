@@ -50,15 +50,21 @@ fun MbankCard(
             modifier
                 .clip(
                     when (cardJoint) {
-                        CardJoint.Single ->
+                        CardJoint.Single -> {
                             RoundedCornerShape(defaultCornerRadius)
+                        }
 
-                        CardJoint.Top ->
+                        CardJoint.Top -> {
                             RoundedCornerShape(topStart = defaultCornerRadius, topEnd = defaultCornerRadius)
-                        CardJoint.Middle ->
+                        }
+
+                        CardJoint.Middle -> {
                             RectangleShape
-                        CardJoint.Bottom ->
+                        }
+
+                        CardJoint.Bottom -> {
                             RoundedCornerShape(bottomStart = defaultCornerRadius, bottomEnd = defaultCornerRadius)
+                        }
                     },
                 ).background(color = backgroundColor)
                 .thenIf(onClicked != null) {

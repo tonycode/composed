@@ -171,14 +171,17 @@ private fun DesignAuthorBlock(
 @DrawableRes
 private fun String.getUrlIconRes(): Int =
     when {
-        this.contains("dribbble.com") ->
+        this.contains("dribbble.com") -> {
             R.drawable.logo_dribbble
+        }
 
-        this.contains("figma.com") ->
+        this.contains("figma.com") -> {
             R.drawable.logo_figma
+        }
 
-        else ->
+        else -> {
             R.drawable.logo_global
+        }
     }
 
 @LightDarkPreviews

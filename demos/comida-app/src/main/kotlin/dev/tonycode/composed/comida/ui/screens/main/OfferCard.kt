@@ -210,11 +210,13 @@ private fun OfferCardPreview(
     @PreviewParameter(OfferCardPreviewStateProvider::class) previewState: LoadingPreviewState<Offer>,
 ) = ElementPreview {
     when (previewState) {
-        is LoadingPreviewState.Data ->
+        is LoadingPreviewState.Data -> {
             OfferCard(offer = previewState.data)
+        }
 
-        is LoadingPreviewState.Loading ->
+        is LoadingPreviewState.Loading -> {
             OfferCard(isShimming = true)
+        }
     }
 }
 
