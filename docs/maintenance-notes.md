@@ -1,7 +1,8 @@
 # Maintenance notes
 
-These notes record decisions that depend on `minSdk` and other build values.
-Revise them each time you change `minSdk`.
+These notes have two kinds of item.
+- Build-value items record decisions that depend on `minSdk` and other build values. Revise them each time you change `minSdk`.
+- Calendar items depend on the date. Do them in the first major change of a new year.
 
 ## README badges and tech stack
 
@@ -19,6 +20,17 @@ When you change one of these values, update the README in the same change.
 | `java` | — | Java |
 
 For the other README rules, see [`readme-guide.md`](readme-guide.md).
+
+## Copyright year
+
+`LICENSE`, line 3, has the copyright notice in the format `Copyright (c) 2023-<year> Anton Vasilev`.
+
+- The start year is 2023. Do not change it.
+- The end year is the year of the latest change to the repo.
+- In the first major change of a new calendar year, set the end year to that year.
+- Use a plain hyphen between the years. Do not use an en dash.
+
+This item never expires. Do not remove it.
 
 ## Core library desugaring
 
