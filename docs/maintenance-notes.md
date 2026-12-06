@@ -3,6 +3,23 @@
 These notes record decisions that depend on `minSdk` and other build values.
 Revise them each time you change `minSdk`.
 
+## README badges and tech stack
+
+`README.md` shows some build values in its badges and in `## Tech stack`.
+When you change one of these values, update the README in the same change.
+
+| Value in `gradle/libs.versions.toml` | README badge | README `## Tech stack` |
+|---|---|---|
+| `kotlin` | Kotlin | Kotlin |
+| `compose-bom` | Compose BOM | Jetpack Compose |
+| `minSdk` | API | minSdk |
+| `targetSdk` | — | targetSdk |
+| `gradle` | — | Gradle (major.minor) |
+| `agp` | — | AGP (major.minor) |
+| `java` | — | Java |
+
+For the other README rules, see [`readme-guide.md`](readme-guide.md).
+
 ## Core library desugaring
 
 Status: required while `minSdk` is less than 26. Today `minSdk` is 24.
