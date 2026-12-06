@@ -46,7 +46,7 @@ Common modules:
 
 The main screen of a food delivery app: categories, special offers and restaurants. The data comes from a simulated backend (Stub repositories with a delay). The images load from the network.
 
-<a href="docs/media/Comida-showcase.png"><img src="docs/media/Comida-showcase.png" /></a>
+<a href="docs/media/Comida-showcase.webp"><img src="docs/media/Comida-showcase.webp" /></a>
 
 #### What's implemented?
 
@@ -72,7 +72,7 @@ Design: Ola Hamdy - [dribbble](https://dribbble.com/shots/23157137-Comida-Food-D
 
 The home screen of a banking app: a greeting, the balance, the monthly spending and the recent transactions. The data comes from a simulated backend (Stub Use cases with a delay).
 
-<a href="docs/media/mBank-showcase.png"><img src="docs/media/mBank-showcase.png" /></a>
+<a href="docs/media/mBank-showcase.webp"><img src="docs/media/mBank-showcase.webp" /></a>
 
 #### What's implemented?
 

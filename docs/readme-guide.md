@@ -27,7 +27,7 @@ Each Demo app section has this template:
 
 <1–2 sentences: which screens the app has, and where the data comes from.>
 
-<a href="docs/media/<Name>-showcase.png"><img src="docs/media/<Name>-showcase.png" /></a>
+<a href="docs/media/<Name>-showcase.webp"><img src="docs/media/<Name>-showcase.webp" /></a>
 
 #### What's implemented?
 
