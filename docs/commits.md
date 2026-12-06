@@ -7,6 +7,22 @@ These rules apply to each commit in this repo. If a commit skill gives different
 1. If Kotlin or Gradle files changed, run `./gradlew ktlintFormat`.
 2. If Kotlin or Gradle files changed, run `./gradlew test`. All tests must pass.
 3. Put one logical change in each commit.
+4. If the commit adds images, follow [Images](#images).
+
+## Images
+
+The Git history keeps each committed image forever. Keep the images small.
+
+1. List the new images: `git diff --cached --name-only --diff-filter=AR -- '*.png' '*.jpg' '*.jpeg' '*.gif'`.
+2. Make a plan with one line for each image:
+   - A screenshot for a PR or an issue: convert to WebP, `cwebp -q 65 <in> -o <out>.webp`.
+   - An image in `docs/media/`: convert to WebP, `cwebp -q 80 <in> -o <out>.webp`.
+   - An animation (GIF), for example a showcase of an animation: convert to animated WebP, `gif2webp -lossy -q 65 <in>.gif -o <out>.webp`.
+   - An image that must keep the exact pixels: convert to lossless WebP, `cwebp -lossless <in> -o <out>.webp`.
+   - An Android resource in `res/`, or a file that a tool makes in a fixed format: keep it as it is.
+3. Show the plan to the Human: the file, the action, the size before and after, and the reason. Stop, and ask for approval.
+4. The Human can approve the plan, change it, or keep any file as it is.
+5. After the approval, convert the files, update the references to them (Markdown links, code), and stage the result.
 
 ## Message shape
 

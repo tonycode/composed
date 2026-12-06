@@ -172,7 +172,7 @@ Follow the subject rules in `docs/commits.md`: the type, the scope, the `!` and 
   | ![before](<url>) | ![after](<url>) |
   ```
 
-- The screenshot folder belongs to the Human. Use the files as they are.
+- The screenshot folder belongs to the Human. Do not edit the content of the images. The Images step in `docs/commits.md` converts them to WebP before the commit.
 
 ## Writing
 
