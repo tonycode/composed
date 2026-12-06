@@ -29,7 +29,7 @@ Android Jetpack Compose implementations of various demo apps.
 - gradle/plugins/ # Convention plugins, one for each Layer
 ```
 
-A Layer module contains one Layer: `domain`, `data`, `presentation` or `ui`. Each Layer has its own Convention plugin. See [`AGENTS.md`](AGENTS.md) for the dependency rules.
+A Layer module contains one Layer: `domain`, `data`, `presentation` or `ui`. Each Layer has its own Convention plugin. See [`AGENTS.md`](https://github.com/tonycode/composed/blob/main/AGENTS.md#modules-and-layers) for the dependency rules.
 
 Each Demo app is a separate Activity. The `app` launcher starts it with an explicit Intent.
 
