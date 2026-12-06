@@ -38,3 +38,30 @@ Remove desugaring when both conditions are true:
 Then remove the flag and the dependency from `app/build.gradle.kts` and from the `convention.module-ui` plugin. Remove `desugar-jdkLibs` from `gradle/libs.versions.toml`. Remove this section.
 
 Reference: [Java 8+ API desugaring support](https://developer.android.com/studio/write/java8-support#library-desugaring).
+
+## Trust store on Android 7.0
+
+Status: a problem while `minSdk` is 24. Android 7.1.1 (API 25) adds ISRG Root X1.
+
+### Why it is a problem
+
+- The Android 7.0 trust store does not contain ISRG Root X1, the Let's Encrypt root.
+- A TLS connection to a host that has only a Let's Encrypt chain fails on API 24 with `CertPathValidatorException: Trust anchor for certification path not found`.
+- A Google Play services update does not change the system trust store. Real Android 7.0 devices have the same problem.
+- OkHttp and Coil use the system trust store, so the image stays empty. The app logs no error.
+
+### Known hosts
+
+- `fastly.picsum.photos` (the redirect target of `picsum.photos`): only a Let's Encrypt chain. The Comida restaurant images (`Restaurants.kt`) fail on API 24. See `docs/TBD.md`.
+- `tonycode.dev` and `demos.tonycode.dev`: trusted on API 24. The Comida offer images (`Offers.kt`) load.
+
+Before you add a new image or API host, check its chain against API 24.
+
+### Options
+
+1. Move the images to a host that API 24 trusts, for example `demos.tonycode.dev`.
+2. Add a network security config that trusts a bundled ISRG Root X1. The app then contains a root certificate that you must maintain.
+
+### When you can remove it
+
+When `minSdk` is 25 or higher, remove this section and the `docs/TBD.md` item.
