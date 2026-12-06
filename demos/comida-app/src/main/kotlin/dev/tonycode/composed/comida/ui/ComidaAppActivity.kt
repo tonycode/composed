@@ -5,9 +5,14 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -24,6 +29,7 @@ import dev.tonycode.composed.comida.ui.theme.ComidaTheme
 @AndroidEntryPoint
 class ComidaAppActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
@@ -54,6 +60,7 @@ private fun ComidaApp() {
                     ComidaTopAppbar(
                         modifier =
                             Modifier
+                                .windowInsetsPadding(WindowInsets.statusBars)
                                 .padding(start = screenHorizontalPadding, top = 8.dp, end = screenHorizontalPadding),
                         onNavMenuClicked = { },
                     )
@@ -62,6 +69,7 @@ private fun ComidaApp() {
                     BottomNav(
                         modifier =
                             Modifier
+                                .windowInsetsPadding(WindowInsets.navigationBars)
                                 .fillMaxWidth()
                                 .padding(start = 18.dp, top = 0.dp, end = 18.dp, bottom = 18.dp),
                     )

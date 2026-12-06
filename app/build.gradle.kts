@@ -1,17 +1,23 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.TimeZone
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
-    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.compose)
 
-    alias(libs.plugins.grgit)
+    id("convention.git-info")
     id("convention.ktlint")
+}
+
+kotlin {
+    jvmToolchain(
+        libs.versions.java
+            .get()
+            .toInt(),
+    )
 }
 
 android {
@@ -37,8 +43,8 @@ android {
 
         // build info
         buildConfigField("String", "APP_NAME", "\"${ rootProject.name }\"")
-        buildConfigField("String", "GIT_BRANCH_NAME", "\"${ grgit.branch.current().name }\"")
-        buildConfigField("String", "GIT_COMMIT_ID", "\"${ grgit.head().abbreviatedId }\"")
+        buildConfigField("String", "GIT_BRANCH_NAME", "\"${ gitInfo.branchName.get() }\"")
+        buildConfigField("String", "GIT_COMMIT_ID", "\"${ gitInfo.commitId.get() }\"")
         buildConfigField(
             "String",
             "BUILD_TIME",
@@ -51,17 +57,20 @@ android {
         buildConfigField("long", "BUILD_TIME_MILLIS", "${ System.currentTimeMillis() }L")
     }
 
-    compileSdk =
-        libs.versions.compileSdk
-            .get()
-            .toInt()
-    buildToolsVersion = libs.versions.buildTools.get()
-
-    sourceSets {
-        all {
-            kotlin.srcDir("src/$name/kotlin")
-        }
+    compileSdk {
+        version =
+            release(
+                libs.versions.compileSdk
+                    .get()
+                    .toInt(),
+            ) {
+                minorApiLevel =
+                    libs.versions.compileSdkMinor
+                        .get()
+                        .toInt()
+            }
     }
+    buildToolsVersion = libs.versions.buildTools.get()
 
     val javaVersionString = libs.versions.java.get()
     val javaVersion = JavaVersion.toVersion(javaVersionString.toInt())
@@ -69,18 +78,14 @@ android {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
 
-        // https://developer.android.com/studio/write/java8-support#library-desugaring
+        // java.time requires desugaring on minSdk < 26, see docs/maintenance-notes.md
         isCoreLibraryDesugaringEnabled = true
-    }
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.fromTarget(javaVersionString))
-        }
     }
 
     buildFeatures {
         buildConfig = true
         compose = true
+        resValues = true // for `resValue("string", "app_name", ...)` in build types
     }
 
     signingConfigs {

@@ -1,9 +1,6 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.compose)
 
     id("convention.ktlint")
 }
@@ -20,25 +17,20 @@ android {
         // testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    compileSdk = libs.versions.compileSdk.get().toInt()
-    buildToolsVersion = libs.versions.buildTools.get()
-
-    sourceSets {
-        all {
-            kotlin.srcDir("src/$name/kotlin")
-        }
+    compileSdk {
+        version =
+            release(libs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
     }
+    buildToolsVersion = libs.versions.buildTools.get()
 
     val javaVersionString = libs.versions.java.get()
     val javaVersion = JavaVersion.toVersion(javaVersionString.toInt())
     compileOptions {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
-    }
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.fromTarget(javaVersionString))
-        }
+        isCoreLibraryDesugaringEnabled = true // see the coreLibraryDesugaring dependency below
     }
 
     buildFeatures {
@@ -70,6 +62,7 @@ dependencies {
     implementation(platform(libs.kotlin.bom)) // Align versions of all Kotlin components
     implementation(libs.kotlin.stdlib)
     implementation(libs.androidx.core.ktx)
+    // java.time requires desugaring on minSdk < 26, see docs/maintenance-notes.md
     coreLibraryDesugaring(libs.desugar.jdkLibs)
 
     // UI

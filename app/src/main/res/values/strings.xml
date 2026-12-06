@@ -3,6 +3,7 @@
 
     <string name="design_by">design by</string>
     <string name="launch_design_url">Launch design url</string>
+    <string name="failed_to_open_url">Failed to open %1$s</string>
     <string name="launch_demo_app">Launch this demo app</string>
 
 </resources>

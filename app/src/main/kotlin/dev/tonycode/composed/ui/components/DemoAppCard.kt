@@ -1,5 +1,6 @@
 package dev.tonycode.composed.ui.components
 
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -121,6 +122,7 @@ private fun DesignAuthorBlock(
         // design-author info
         if (url != null) { // clickable design-author
             val context = LocalContext.current
+            val failedToOpenUrlText = stringResource(R.string.failed_to_open_url, url)
 
             // button that opens [url]
             Row(
@@ -130,7 +132,9 @@ private fun DesignAuthorBlock(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                         ) {
-                            context.openUrlInExternalApp(url)
+                            if (!context.openUrlInExternalApp(url)) {
+                                Toast.makeText(context, failedToOpenUrlText, Toast.LENGTH_LONG).show()
+                            }
                         }.padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -171,14 +175,17 @@ private fun DesignAuthorBlock(
 @DrawableRes
 private fun String.getUrlIconRes(): Int =
     when {
-        this.contains("dribbble.com") ->
+        this.contains("dribbble.com") -> {
             R.drawable.logo_dribbble
+        }
 
-        this.contains("figma.com") ->
+        this.contains("figma.com") -> {
             R.drawable.logo_figma
+        }
 
-        else ->
+        else -> {
             R.drawable.logo_global
+        }
     }
 
 @LightDarkPreviews

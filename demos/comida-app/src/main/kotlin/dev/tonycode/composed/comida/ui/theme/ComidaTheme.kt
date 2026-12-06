@@ -1,5 +1,6 @@
 package dev.tonycode.composed.comida.ui.theme
 
+import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
@@ -7,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
+import androidx.core.view.WindowCompat
 import dev.tonycode.composed.common.designsystem.ui.skeleton.LocalSkeletonTheme
 import dev.tonycode.composed.common.designsystem.ui.skeleton.defaultSkeletonTheme
 
@@ -63,20 +64,13 @@ fun ComidaTheme(
             else -> LightColorScheme
         }
 
-    // setup status-bar colors
+    // setup status-bar icons (the bar itself is transparent, see `enableEdgeToEdge()` in the activity)
     val view = LocalView.current
     if (!view.isInEditMode) {
-        // TODO: Migrate to edge-to-edge
-        @Suppress("DEPRECATION")
-        val systemUiController = rememberSystemUiController()
-        val useDarkIcons = true
-        val color = ComidaPalette.White
-
         SideEffect {
-            systemUiController.setStatusBarColor(
-                color = color,
-                darkIcons = useDarkIcons,
-            )
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            // light status bar background -> dark icons
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
         }
     }
 

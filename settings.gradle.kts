@@ -1,12 +1,23 @@
 rootProject.name = "composed"
 
+@Suppress("UnstableApiUsage")
 pluginManagement {
-    includeBuild("gradle/plugins")
     repositories {
+        google { // https://maven.google.com/web/index.html
+            mavenContent {
+                includeGroupAndSubgroups("android")
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
         gradlePluginPortal() // https://plugins.gradle.org
-        google()
-        mavenCentral()
+        mavenCentral() // https://repo.maven.apache.org/maven2/
     }
+}
+
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 @Suppress("UnstableApiUsage")
@@ -16,7 +27,14 @@ dependencyResolutionManagement {
     repositories {
         // https://mvnrepository.com/ - find repository & artifact version for a given package
 
-        google() // https://maven.google.com/web/index.html - Android-specific artifacts
+        google { // https://maven.google.com/web/index.html - Android-specific artifacts
+            mavenContent {
+                includeGroupAndSubgroups("android")
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
         mavenCentral() // https://repo.maven.apache.org/maven2/
         // maven("https://jitpack.io")
 
@@ -24,8 +42,13 @@ dependencyResolutionManagement {
     }
 }
 
+// https://github.com/radoslaw-panuszewski/typesafe-conventions-gradle-plugin#usage - must not be inside `pluginManagement {}`
+includeBuild("gradle/plugins")
+
 // https://docs.gradle.org/current/userguide/declaring_dependencies.html#sec:type-safe-project-accessors
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+// https://docs.gradle.org/current/userguide/configuration_cache_enabling.html#config_cache:stable
+enableFeaturePreview("STABLE_CONFIGURATION_CACHE")
 
 include("app")
 include("common:currency:domain")

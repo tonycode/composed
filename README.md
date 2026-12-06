@@ -16,14 +16,14 @@ Android JetpackCompose implementations for various apps
 - [`demos/comida-app`](demos/comida-app/src/main/kotlin/dev/tonycode/composed/comida/ui/ComidaAppActivity.kt)
 - design by Ola Hamdy - [dribbble](https://dribbble.com/shots/23157137-Comida-Food-Delivery-App-UI-Kit)
 
-<a href="docs/Comida-showcase.png"><img src="docs/Comida-showcase.png" /></a>
+<a href="docs/media/Comida-showcase.png"><img src="docs/Comida-showcase.png" /></a>
 
 ### mBank - Redesigned App
 
 - [`demos/mbank-app`](demos/mbank-app/src/main/kotlin/dev/tonycode/composed/mbank/ui/MbankAppActivity.kt)
 - design by DarkPlayer - [figma](https://www.figma.com/community/file/1189539388777252188)
 
-<a href="docs/mBank-showcase.png"><img src="docs/mBank-showcase.png" /></a>
+<a href="docs/media/mBank-showcase.png"><img src="docs/mBank-showcase.png" /></a>
 
 
 ## License

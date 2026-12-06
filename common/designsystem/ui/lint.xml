@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="ResourceName">
+        <!-- All modules use these fonts. The fonts do not have the resource prefix, so their names stay easy to read and maintain. -->
+        <ignore path="src/main/res/font/*" />
+    </issue>
+</lint>

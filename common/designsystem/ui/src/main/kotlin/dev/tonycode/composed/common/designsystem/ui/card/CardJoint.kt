@@ -10,13 +10,19 @@ fun Modifier.paddingForCardJoint(
     verticalPadding: Dp,
 ): Modifier =
     when (cardJoint) {
-        CardJoint.Single ->
+        CardJoint.Single -> {
             this.padding(vertical = verticalPadding)
+        }
 
-        CardJoint.Top ->
+        CardJoint.Top -> {
             this.padding(top = verticalPadding)
-        CardJoint.Middle ->
+        }
+
+        CardJoint.Middle -> {
             this
-        CardJoint.Bottom ->
+        }
+
+        CardJoint.Bottom -> {
             this.padding(bottom = verticalPadding)
+        }
     }
