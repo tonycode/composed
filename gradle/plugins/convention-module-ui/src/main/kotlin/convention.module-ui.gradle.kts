@@ -30,6 +30,7 @@ android {
     compileOptions {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
+        isCoreLibraryDesugaringEnabled = true // see the coreLibraryDesugaring dependency below
     }
 
     buildFeatures {
@@ -61,7 +62,7 @@ dependencies {
     implementation(platform(libs.kotlin.bom)) // Align versions of all Kotlin components
     implementation(libs.kotlin.stdlib)
     implementation(libs.androidx.core.ktx)
-    // java.time requires desugaring on minSdk < 26, see the list of its usages in app/build.gradle.kts
+    // java.time requires desugaring on minSdk < 26, see docs/maintenance-notes.md
     coreLibraryDesugaring(libs.desugar.jdkLibs)
 
     // UI

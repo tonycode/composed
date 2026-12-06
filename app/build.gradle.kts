@@ -78,11 +78,7 @@ android {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
 
-        // java.time requires desugaring on minSdk < 26. Currently used by:
-        // - :common:datetime:presentation - DatetimeFmt
-        // - :demos:mbank-app:ui - TransactionCard
-        // No dependency needs it, and no other desugared API (java.util.stream, java.util.Optional, ...) is used.
-        // https://developer.android.com/studio/write/java8-support#library-desugaring
+        // java.time requires desugaring on minSdk < 26, see docs/maintenance-notes.md
         isCoreLibraryDesugaringEnabled = true
     }
 

@@ -84,3 +84,4 @@ If several devices are connected, add `-e` (emulator) or `-d` (physical device) 
 
 - Before you create or amend a git commit, load `docs/commits.md`.
 - Before you open or update a pull request, load `.agents/skills/pr-description/SKILL.md`.
+- Before you change `minSdk`, load `docs/maintenance-notes.md`. Revise the notes in the same change.
