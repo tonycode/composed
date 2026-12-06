@@ -83,3 +83,4 @@ If several devices are connected, add `-e` (emulator) or `-d` (physical device) 
 ## Lazy loading
 
 - Before you create or amend a git commit, load `docs/commits.md`.
+- Before you open or update a pull request, load `.agents/skills/pr-description/SKILL.md`.
