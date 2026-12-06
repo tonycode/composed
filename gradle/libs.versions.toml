@@ -2,7 +2,7 @@
 
 [versions]
 
-gradle = "9.9.2" # https://gradle.org/releases/
+gradle = "9.9.3" # https://gradle.org/releases/
 java = "17"
 kotlin = "2.4.21" # https://github.com/JetBrains/kotlin/releases
 mvikotlin = "4.4.0"
@@ -16,7 +16,7 @@ targetSdk = "37"
 compileSdk = "37"
 compileSdkMinor = "2"
 buildTools = "37.0.0"
-agp = "9.5.2" # https://developer.android.com/build/releases/gradle-plugin
+agp = "9.5.3" # https://developer.android.com/build/releases/gradle-plugin
 hilt = "2.60.1"
 androidx-lifecycle = "2.11.1"
 compose-bom = "2026.11.01" # https://developer.android.com/jetpack/compose/bom/bom-mapping
